@@ -840,10 +840,10 @@
 
       "Coilover": { valor: 15000, exp: 10, materiais: { "AÇO LOWKING": 14, "FERRO LOWKING": 20, "BORRACHA LOWKING": 14 } },
 
-      "Kit de Freio Ferodoz": { valor: 6000, exp: 20, materiais: { "FERRO": 10, "AÇO": 6, "BORRACHA": 6 } },
-      "Kit de Freio StoptechX": { valor: 12000, exp: 20, materiais: { "FERRO": 18, "AÇO": 12, "BORRACHA": 12 } },
-      "Kit de Freio Wilhood": { valor: 36000, exp: 20, materiais: { "FERRO": 56, "AÇO": 36, "BORRACHA": 36 } },
-      "Kit de Freio Brempo": { valor: 60000, exp: 20, materiais: { "FERRO": 80, "AÇO": 56, "BORRACHA": 56 } },
+      "Kit de Freio Ferodoz": { valor: 6000, exp: 20, materiais: { "FERRO LOWKING": 10, "AÇO LOWKING": 6, "BORRACHA LOWKING": 6 } },
+      "Kit de Freio StoptechX": { valor: 12000, exp: 20, materiais: { "FERRO LOWKING": 18, "AÇO LOWKING": 12, "BORRACHA LOWKING": 12 } },
+      "Kit de Freio Wilhood": { valor: 36000, exp: 20, materiais: { "FERRO LOWKING": 56, "AÇO LOWKING": 36, "BORRACHA LOWKING": 36 } },
+      "Kit de Freio Brempo": { valor: 60000, exp: 20, materiais: { "FERRO LOWKING": 80, "AÇO LOWKING": 56, "BORRACHA LOWKING": 56 } },
 
       "Pneu Street": { valor: 4000, exp: 20, materiais: { "BORRACHA MAXTIRE": 8 } },
       "Pneu Sport": { valor: 8000, exp: 20, materiais: { "BORRACHA MAXTIRE": 16 } },
@@ -1035,7 +1035,7 @@
       "MOTOS": {
         'BMW S1000 RR': 680000,
         'BMW S1000 XR': 440000,
-        'BMW R1299 GS': 580000,
+        'BMW R1200 GS': 580000,
         'BMW G310 R': 47000,
         
       },
@@ -1083,7 +1083,6 @@
     };
     Object.entries(carrosPorClasse).forEach(([classe, lista]) => Object.entries(lista).forEach(([nome, valor]) => { pecas[`Carro ${classe} - ${nome}`] = { valor, exp: 0, materiais: {}, tipo: "carro" }; }));
 
-    // Catálogo integrado à garagem: o preço base vem do catálogo e as melhorias são selecionadas pelo usuário.
     const catalogClass = document.getElementById("carCatalogClass");
     const catalogModel = document.getElementById("carCatalogModel");
     const carPartsList = document.getElementById("carPartsList");
@@ -1294,7 +1293,6 @@
       render();
     });
 
-    // Módulos pessoais: os dados ficam salvos neste navegador/dispositivo.
     const RP_STORE_KEY = "racingPartsGestao_v1";
     let rpData = (() => {
       try { return JSON.parse(localStorage.getItem(RP_STORE_KEY)) || { estoque:{}, movimentos:[], garagem:[] }; }
@@ -1446,7 +1444,6 @@
       }
       salvarRP();cancelarEdicaoCarro();renderGaragem();
     });
-    // Stages, freios e pneus mostram apenas o melhor nível, mas somam os valores de todas as opções selecionadas.
     function componentesResumidos(componentes){
       const lista = (Array.isArray(componentes) ? componentes : []).map(p=>({...p}));
       const resultado = [];
